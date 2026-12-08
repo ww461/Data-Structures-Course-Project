@@ -14,24 +14,15 @@ void showMenu() {
     cout << "请选择: ";
 }
 
-// 辅助工具：将星期数组转为位掩码
-int makeMask(int days[], int count) {
-    int mask = 0;
-    for (int i = 0; i < count; ++i) {
-        mask |= (1 << (days[i] - 1));
-    }
-    return mask;
-}
-
 void initData(FlightSystem& sys) {
-    int d1[] = {1, 2, 4, 5};          sys.addFlight({"CA1544", "合肥", "北京", makeMask(d1, 4), 1055, 1240, "733", 960});
-    int d2[] = {1, 2, 3, 4, 5, 6, 7}; sys.addFlight({"MU5341", "上海", "广州", makeMask(d2, 7), 1420, 1615, "M90", 1280});
-    int d3[] = {2, 4, 6};             sys.addFlight({"CZ3869", "重庆", "深圳", makeMask(d3, 3),  855, 1035, "733", 1010});
-    int d4[] = {2, 3, 4, 6, 7};       sys.addFlight({"MU3682", "桂林", "南京", makeMask(d4, 5), 2050, 2215, "M90", 1380});
-    int d5[] = {1, 2, 3, 4, 5, 6, 7}; sys.addFlight({"HU1836", "上海", "北京", makeMask(d5, 7),  940, 1120, "738", 1250});
-    int d6[] = {1, 3, 4, 5, 7};       sys.addFlight({"CZ3528", "成都", "厦门", makeMask(d6, 5), 1510, 1650, "CRJ", 1060});
-    int d7[] = {1, 3, 5, 6};          sys.addFlight({"MU4596", "昆明", "西安", makeMask(d7, 4), 1015, 1140, "328", 1160});
-    int d8[] = {1, 3, 6};             sys.addFlight({"SC7425", "青岛", "海口", makeMask(d8, 3), 1920, 2120, "DH4", 1630});
+    sys.addFlight({"CA1544", "合肥", "北京", {1, 2, 4, 5},          4, 1055, 1240, "733", 960});
+    sys.addFlight({"MU5341", "上海", "广州", {1, 2, 3, 4, 5, 6, 7}, 7, 1420, 1615, "M90", 1280});
+    sys.addFlight({"CZ3869", "重庆", "深圳", {2, 4, 6},             3,  855, 1035, "733", 1010});
+    sys.addFlight({"MU3682", "桂林", "南京", {2, 3, 4, 6, 7},       5, 2050, 2215, "M90", 1380});
+    sys.addFlight({"HU1836", "上海", "北京", {1, 2, 3, 4, 5, 6, 7}, 7,  940, 1120, "738", 1250});
+    sys.addFlight({"CZ3528", "成都", "厦门", {1, 3, 4, 5, 7},       5, 1510, 1650, "CRJ", 1060});
+    sys.addFlight({"MU4596", "昆明", "西安", {1, 3, 5, 6},          4, 1015, 1140, "328", 1160});
+    sys.addFlight({"SC7425", "青岛", "海口", {1, 3, 6},             3, 1920, 2120, "DH4", 1630});
 }
 
 int main() {
@@ -41,9 +32,9 @@ int main() {
     while (true) {
         showMenu();
         int choice;
-        if (!(cin >> choice)) { // 防止输入非数字导致死循环
-            cin.clear();
-            cin.ignore(1000, '\n');
+        if (!(cin >> choice)) {
+            cin.clear();//清理错误标记
+            cin.ignore(1000, '\n');//从缓冲区丢弃字符
             cout << "输入格式错误，请输入数字！\n";
             continue;
         }
@@ -53,7 +44,7 @@ int main() {
             break;
         }
 
-        char strInput[50];
+        string strInput;
         int intInput;
 
         switch (choice) {
@@ -78,7 +69,7 @@ int main() {
                 sys.queryByDay(intInput);
                 break;
             case 5:
-                cout << "请输入起飞时间 (如 0855 直接输入 855): ";
+                cout << "请输入起飞时间 (如 855): ";
                 cin >> intInput;
                 sys.queryByDep(intInput);
                 break;

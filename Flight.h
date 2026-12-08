@@ -2,32 +2,33 @@
 #define FLIGHT_H
 
 #include <iostream>
-#include <cstring>
+#include <string>
 #include <iomanip>
 using namespace std;
 
-// 航班基础信息（全系统只存一份）
+// 航班基础信息（全系统只存一份，放在主链表中）
 struct Flight {
-    const char* no;    
-    const char* from;   
-    const char* to;     
-    int  days;          // 掩码：bit0=周一 … bit6=周日
-    int  dep;           
-    int  arr;           
-    const char* type;   
-    int  price;         
+    string no;          // 航班号
+    string from;        // 起点站
+    string to;          // 终点站
+    int days[7];        // 航班期（如 {1, 2, 4, 5}）
+    int dayCount;       // 执飞天数
+    int dep;            // 起飞时间（如 1055）
+    int arr;            // 到达时间（如 1240）
+    string type;        // 机型
+    int price;          // 票价
 };
 
-// 主数据链表节点
+// 主链表节点：存放完整的航班数据
 struct FlightNode {
     Flight data;
     FlightNode* next;
     FlightNode(const Flight& f) : data(f), next(nullptr) {}
 };
 
-// 哈希索引节点（拉链法解决冲突，仅存指针节省空间）
+// 索引节点：只存指向主链表数据的指针，不重复拷贝航班数据
 struct IndexNode {
-    Flight* flightPtr;  // 指向主链表中的实际航班数据
+    Flight* flightPtr;
     IndexNode* next;
     IndexNode(Flight* ptr) : flightPtr(ptr), next(nullptr) {}
 };
